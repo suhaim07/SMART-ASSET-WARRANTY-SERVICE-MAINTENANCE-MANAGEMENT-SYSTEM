@@ -167,11 +167,11 @@ function renderDashboard() {
   if (!d) return;
 
   document.getElementById('kpi-total-assets').textContent = d.totalAssets;
-  document.getElementById('kpi-asset-value').textContent = `$${Number(d.totalAssetValue).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} total purchase value`;
+  document.getElementById('kpi-asset-value').textContent = `${Number(d.totalAssetValue).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} total purchase value`;
   document.getElementById('kpi-active-warranties').textContent = d.activeWarranties;
   document.getElementById('kpi-expiring-warranties').textContent = `${d.expiringSoonWarranties} expiring soon, ${d.expiredWarranties} expired`;
   document.getElementById('kpi-due-maint').textContent = d.dueMaintenanceCount;
-  document.getElementById('kpi-service-spend').textContent = `$${Number(d.totalServiceSpend).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  document.getElementById('kpi-service-spend').textContent = Number(d.totalServiceSpend).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   document.getElementById('kpi-open-claims').textContent = `${d.openClaimsCount} open claims (${d.totalServiceCount} services logged)`;
 
   // Alerts
@@ -212,7 +212,7 @@ function renderDashboard() {
     <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;">Assets by Category</div>
     ${cats.length === 0 ? '<p style="font-size:13px;color:var(--muted);">No assets registered.</p>' : cats.map(([cat, count]) => `
       <div class="report-bar-row">
-        <div class="report-bar-meta"><span>${escapeHtml(cat)}</span><span>${count} item(s) • Service Spend: $${Number((d.categoryServiceSpend || {})[cat] || 0).toFixed(2)}</span></div>
+        <div class="report-bar-meta"><span>${escapeHtml(cat)}</span><span>${count} item(s) • Service Spend: ${Number((d.categoryServiceSpend || {})[cat] || 0).toFixed(2)}</span></div>
         <div class="progress-track"><div class="progress-fill" style="width:${(count / total) * 100}%;background:var(--primary);"></div></div>
       </div>
     `).join('')}
@@ -227,7 +227,7 @@ function renderDashboard() {
         <td>${s.serviceDate}</td>
         <td><strong>${escapeHtml(s.assetName || '')}</strong></td>
         <td><span class="badge badge-info">${escapeHtml(s.serviceType)}</span></td>
-        <td>$${Number(s.cost || 0).toFixed(2)}</td>
+        <td>${Number(s.cost || 0).toFixed(2)}</td>
       </tr>`).join('');
 
   // Recent Claims
@@ -273,7 +273,7 @@ function renderAssetsTable() {
       <td><code>${escapeHtml(a.serialNumber || 'N/A')}</code></td>
       <td>
         <div>${a.purchaseDate}</div>
-        <div style="font-size:12px;color:var(--muted);">$${Number(a.purchasePrice || 0).toFixed(2)} • ${escapeHtml(a.vendor || '')}</div>
+        <div style="font-size:12px;color:var(--muted);">${Number(a.purchasePrice || 0).toFixed(2)} • ${escapeHtml(a.vendor || '')}</div>
       </td>
       <td style="min-width:170px;">
         ${warrantyBadge(a)}
@@ -569,7 +569,7 @@ function renderServicesTable() {
           <div>${escapeHtml(s.partsReplaced || '')}</div>
           <div style="font-size:12px;color:var(--muted);">${escapeHtml(s.notes || '')}</div>
         </td>
-        <td><strong>$${Number(s.cost || 0).toFixed(2)}</strong></td>
+        <td><strong>${Number(s.cost || 0).toFixed(2)}</strong></td>
         <td style="text-align:right;">
           <button class="btn btn-danger btn-sm" onclick="deleteService(${s.id})">Delete</button>
         </td>
