@@ -12,7 +12,7 @@ import java.util.Base64;
 @Service
 public class JwtService {
 
-    @Value("${app.auth.secret}")
+    @Value("${app.auth.secret:SmartAssetWarrantyServiceMaintenanceSecretKey2026!}")
     private String secret;
 
     @Value("${app.auth.expiration-ms:604800000}")
